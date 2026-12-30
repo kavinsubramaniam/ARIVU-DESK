@@ -21,7 +21,7 @@ A user can have more than one role.
 
 **Where it is enforced:** the search query joins `chunks` to `documents` and keeps only the allowed labels. Meaning search and keyword search both do this. The retriever cannot be created without a user's roles, so a developer cannot forget the filter. Opening a source document runs the same check.
 
-**How documents get a label:** the dataset has none. We write short rules, ask Haiku 5.5 to label each document once, and check a sample of 100 by hand. A document with no valid label is shown to nobody.
+**How documents get a label:** the dataset has none. A wide keyword search first picks out possible HR and finance documents, about 1,700 in a trial. Gemini then checks those, 20 per request, which takes about 90 free requests. Simple rules label the rest as `everyone` or `engineering`. We check 100 by hand, including some the keywords did not pick. A document with no valid label is shown to nobody.
 
 This is realistic but not perfect. A rough title search found 91 possible HR documents and 656 possible finance documents, with some false matches in both. These labels are ours, not the dataset's, and the README will say so.
 
@@ -69,7 +69,15 @@ The app's database account can add audit rows but not change or delete them. The
 
 ## Data sent outside
 
-Claude, Voyage and Langfuse all receive question or document text. That is acceptable here because the data is made up. A real company would need contracts, and probably self-hosted tracing.
+Gemini and Langfuse both receive question or document text. The company data is made up, so nobody's private information is exposed. Embedding and reranking happen on our own server. But Gemini's free tier has rules we must follow:
+
+- Google may use what we send to improve its products, and people may review it. The page tells users not to enter personal or confidential information.
+- The free tier may not serve users in the EU/EEA, Switzerland or the UK. Demo logins are shared only with people elsewhere, and there is no open sign-up.
+- Users of the API must be 18 or older.
+
+**A real company must not use the free tier for its documents.** It would need a paid service with a contract, and probably self-hosted tracing.
+
+**Accepted risk, 30 December 2026:** the dataset asks that its data never be used to train AI models, but Google may use free-tier text to improve its products. We accept this for the demo because the data is already public and made up, and we send only the text each task needs. We have not asked the dataset's authors. If they object, we switch to a paid tier or a local model.
 
 ## Known limits
 

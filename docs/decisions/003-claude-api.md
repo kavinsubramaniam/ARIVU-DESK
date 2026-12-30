@@ -1,6 +1,6 @@
 # 3. Use the Claude API, starting with Haiku 5.5
 
-**Status:** Accepted, 30 December 2026
+**Status:** Replaced by [decision 12](012-zero-budget-gemini.md), 30 December 2026. Kept as a record.
 
 **Decision:** use Claude Haiku 5.5 for the app and Claude Sonnet 5.6 to grade test answers. Keep total project spending within $50 a month.
 

@@ -30,14 +30,14 @@ flowchart LR
     S --> A[FastAPI: login, rules, API]
     A --> G[LangGraph: answer and ticket steps]
     G --> P[(Postgres + pgvector)]
-    G --> V[Voyage: embeddings and reranker]
-    G --> L[Claude API: writes the answer]
+    G --> V[Local models: embeddings and reranker]
+    G --> L[Gemini API: writes the answer]
     G --> M[MCP server: create_ticket]
     M --> P
     A -.traces.-> F[Langfuse Cloud]
 ```
 
-Streamlit, FastAPI, the MCP server, Postgres and Caddy run as Docker containers on one AWS server.
+Streamlit, FastAPI, the MCP server, Postgres and Caddy run as Docker containers on one AWS server. The two small search models run inside the FastAPI container. The project is designed to cost $0, using free plans and AWS credit. The server runs only for testing and demos, so a demo video will be added here for when it is off.
 
 ## Data
 

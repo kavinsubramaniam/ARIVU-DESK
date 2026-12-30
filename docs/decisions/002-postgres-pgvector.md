@@ -4,7 +4,7 @@
 
 **Decision:** keep vectors, documents, users, tickets, the audit log and paused LangGraph runs in one Postgres database.
 
-**Why:** the role check and the search happen in the same query. There is one system to run, back up and secure. About 55,000 chunks is small for Postgres.
+**Why:** the role check and the search happen in the same query. There is one system to run, back up and secure. About 69,000 chunks is small for Postgres.
 
 **Rejected:**
 - *Qdrant:* strong vector search and filtering, but a second database to keep in step with the first.

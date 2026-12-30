@@ -22,12 +22,12 @@ Each one is done only when its check passes.
 | 5 | Enforce roles during the search | Access tests find zero leaks |
 | 6 | Create a ticket only after human approval, through an MCP tool | No approval means no ticket; approving twice creates only one |
 | 7 | Block a merge when answers get worse | A deliberately bad change fails the check |
-| 8 | Run at a public HTTPS address on AWS | The demo works from another device |
+| 8 | Run at a public HTTPS address on AWS when switched on | From "off", the demo works on another device within 15 minutes |
 | 9 | Record important actions in an audit log | Login, question, approval and ticket events appear |
 
 ## Bonus, only if the must-haves are finished
 
-- Compare Claude Haiku 5.5 with Claude Sonnet 5.6, and search with and without the reranker
+- Compare search with and without the reranker
 - Edit a ticket draft before approving it
 
 ## Out of scope for 10 January
@@ -53,13 +53,15 @@ The numbers are **targets, not results**. Nothing has been measured yet. [Evalua
 | Answer score (correct and complete) | 60% or more |
 | "Not found" questions refused | 90% or more |
 | Time to a full answer, for 95% of questions | 10 seconds or less |
-| Monthly cost | $50 or less |
+| Money spent | $0, using free plans and AWS credit |
 
 ## Assumptions
 
 - I can work up to 15 hours a day. The roadmap plans 10 and keeps the rest as a safety margin.
-- An AWS account already exists, so no new-customer credits are assumed.
-- Demo traffic is small: a few people at a time.
+- The AWS account is new and has $100 of credit.
+- The Claude Pro plan does not include API credits, so the app uses Gemini's free tier.
+- No payment card is added to any AI service. The embedding and reranking models run on our own machine.
+- Demo traffic is small: a few people at a time, and at most about 150 questions a day.
 
 ## Open questions
 

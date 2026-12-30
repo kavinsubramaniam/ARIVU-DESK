@@ -36,7 +36,12 @@ These questions run as a test user with every role, so they measure answer quali
 | Leaks | How often did restricted content reach the wrong role? |
 | Time and cost | Seconds and dollars per question |
 
-Recall, refusals and leaks are checked by code. Claude Sonnet 5.6 grades the answers against the dataset's `gold_answer` and `answer_facts`. I will grade 30 answers by hand and report how often we agree, because an AI grader can be wrong.
+Recall, refusals and leaks are checked by code. A Gemini model grades the answers against the dataset's `gold_answer` and `answer_facts`:
+
+- **Merge check:** Gemini 3.5 Flash-Lite, five answers per request
+- **Final score:** the stronger Gemini 3.8 Flash, also five per request. Its free limit is too small for daily use.
+
+Scores from the two graders are never compared with each other. I will grade 30 final answers by hand and report how often we agree, because an AI grader can be wrong.
 
 ## The score that blocks a merge
 
@@ -57,21 +62,30 @@ The 5-point margin exists because one question out of 50 is worth 2 points, and 
 
 ## How it runs
 
-- **Every pull request:** unit, access and ticket tests.
-- **Pull requests that change search, prompts, models or the graph:** also the 60-question practice set. Other pull requests skip this part to save money.
-- GitHub Actions restores a saved copy of the indexed database, so it does not pay to embed the documents again.
+- **Every pull request:** unit, access and ticket tests. These use a fake model, so they cost no free calls.
+- **Pull requests that change search, prompts, models or the graph:** also the injection tests and the 60-question practice set. Other pull requests skip this part to save free model calls.
+- GitHub Actions restores a saved copy of the indexed database, so it does not embed the documents again. The search models run on the GitHub machine.
 
-One practice run should cost about $0.75, mostly for grading. We plan for at most 15 full runs in January and use 10 questions for quick local checks.
+## Fitting the free limits
 
-## Experiments, if time allows
+Google shows the exact limits only inside AI Studio. Other developers reported these in late 2026: **500 requests a day** for 3.5 Flash-Lite and **20 a day** for 3.8 Flash.
 
-1. With and without the reranker
-2. Haiku 5.5 against Sonnet 5.6 for writing answers
+| Use | Requests |
+|---|---|
+| One practice run | 60 answers + 12 for grading + 15 injection tests = 87 Flash-Lite |
+| Final run | 90 Flash-Lite answers + 18 Flash for grading |
+| Daily plan for Flash-Lite | 3 practice runs (261), 150 for the demo, the rest spare |
 
-Each changes one thing at a time on the practice set. We keep the costlier option only if it gains more than 5 points.
+At 15 requests a minute, a practice run takes about 6 minutes or more. Quick local checks use 10 questions. If the daily limit runs out, the merge check waits until the next day. It is never skipped.
+
+**Open question:** confirm our own limits in AI Studio on 31 December. Lower limits mean fewer runs a day.
+
+## Experiment, if time allows
+
+Compare search with and without the reranker on the practice set. The reranker is part of the design; this shows how much it helps. We report the result even if it does not help.
 
 ## What we will not claim
 
 - **No comparison with the public leaderboard.** It searches more than 500,000 documents and uses a different grader. We search 11,309, which is easier.
 - **No claim of high certainty.** With 90 final questions, small differences may be chance. We will publish counts, such as "x of 80", beside percentages.
-- The grader and the answer model come from the same company, which could favour its style. The hand-graded sample is our check on that.
+- In the merge check, the same model writes and grades the answers, so it may be too kind to itself. The final score uses a stronger grader and a hand-graded sample.
